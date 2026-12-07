@@ -65,7 +65,7 @@ const copied = ref('');
 const siteInfo = [
   { label: '名称', value: "Bailey's Blog" },
   { label: '链接', value: 'https://www.imbailey.cn' },
-  { label: '描述', value: '记录 AI Agent、前端开发与生活随笔' },
+  { label: '描述', value: '记录 AI Agent 工程、大模型实践与生活随笔' },
   { label: '头像', value: 'https://www.imbailey.cn/images/avatar.jpg' },
   { label: 'RSS', value: 'https://www.imbailey.cn/rss.xml' },
 ];
