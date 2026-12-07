@@ -482,7 +482,7 @@ const rssFeed = `<?xml version="1.0" encoding="UTF-8"?>
 <channel>
   <title>Bailey 的技术博客</title>
   <link>${siteUrl}</link>
-  <description>分享 Agent 工程、AI 应用与前端实践笔记，覆盖模型微调、RAG、自动化工作流与真实项目踩坑。</description>
+  <description>分享 Agent 工程与 AI 应用实践笔记，覆盖 LLM 推理、RAG、上下文管理与真实项目踩坑。</description>
   <language>zh-CN</language>
   <lastBuildDate>${feedLastBuildDate.toUTCString()}</lastBuildDate>
 ${rssItems}

@@ -12,9 +12,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const siteUrl = "https://www.imbailey.cn";
 const siteName = "Bailey 的技术博客";
 const siteDescription =
-  "分享 Agent 工程、AI 应用与前端实践笔记，覆盖模型微调、RAG、自动化工作流与真实项目踩坑。";
+  "分享 Agent 工程与 AI 应用实践笔记，覆盖 LLM 推理、RAG、上下文管理与真实项目踩坑。";
 const defaultOgImage = `${siteUrl}/og-default.png`;
-const homeTitle = "Bailey 的技术博客｜Agent / AI / 前端实践";
+const homeTitle = "Bailey 的技术博客｜Agent / LLM / AI 实践";
 const rssTitle = "Bailey 的技术博客";
 
 interface PostSeo {
@@ -47,7 +47,7 @@ const staticPageMeta: Record<string, { title: string; description: string }> = {
   },
   "/archive": {
     title: `归档｜${siteName}`,
-    description: "按时间、标签与关键词浏览 Bailey 的技术博客全部文章，涵盖 Agent、AI 与前端实践。",
+    description: "按时间、标签与关键词浏览 Bailey 的技术博客全部文章，涵盖 Agent 工程、LLM 与 AI 实践。",
   },
   "/media": {
     title: `见闻录｜${siteName}`,
@@ -55,7 +55,7 @@ const staticPageMeta: Record<string, { title: string; description: string }> = {
   },
   "/about": {
     title: `关于｜${siteName}`,
-    description: "关于 Bailey：Agent / AI / 前端方向的技术实践者，个人经历与联系方式。",
+    description: "关于 Bailey：面向 AI Agent 与 LLM 工程的技术实践者，个人经历与联系方式。",
   },
   "/resume": {
     title: `简历｜${siteName}`,
