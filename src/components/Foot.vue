@@ -45,10 +45,12 @@
   position: relative;
   margin: 36px 20px 24px;
   padding: 26px 20px 22px;
-  border-radius: 24px;
+  border-radius: 14px;
   background: var(--navy);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    0 1px 2px rgba(20, 20, 19, 0.05),
+    0 12px 28px -14px rgba(32, 28, 22, 0.18);
 }
 
 .foot-art-wrap {

@@ -58,31 +58,62 @@ function handleLoad() {
   position: relative;
   display: block;
   height: auto;
+  overflow: hidden;
   -webkit-column-break-inside: avoid;
   break-inside: avoid;
-  padding: 24px 0 30px;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--line-strong);
-  border-radius: 0;
-  box-shadow: none;
+  padding: 24px 24px 22px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid rgba(20, 20, 19, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(20, 20, 19, 0.04),
+    0 10px 24px -12px rgba(32, 28, 22, 0.14);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
 }
 
-/* 悬停时顶部如墨笔般划开的细暖线 */
+/* 顶部暖陶土细线（悬停时滑过） */
 .wrapper::before {
   content: "";
   position: absolute;
-  top: -1px;
+  top: 0;
   left: 0;
   width: 0;
-  height: 1.5px;
+  height: 2px;
   background: var(--accent-warm);
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
+}
+
+.wrapper:hover {
+  transform: translateY(-3px);
+  border-color: rgba(20, 20, 19, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 10px -4px rgba(20, 20, 19, 0.06),
+    0 20px 36px -16px rgba(32, 28, 22, 0.20);
 }
 
 .wrapper:hover::before {
   width: 100%;
+}
+
+:global([data-theme="dark"] .post-card) {
+  background: var(--card);
+  border-color: rgba(244, 242, 236, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 28px -14px rgba(0, 0, 0, 0.65);
+}
+
+:global([data-theme="dark"] .post-card:hover) {
+  border-color: rgba(244, 242, 236, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 22px 40px -16px rgba(0, 0, 0, 0.80);
 }
 
 .container {
@@ -128,7 +159,7 @@ function handleLoad() {
 .title {
   font-family: var(--serif);
   font-size: 20.5px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.44;
   letter-spacing: -0.005em;
   margin-bottom: 14px;
@@ -151,6 +182,7 @@ function handleLoad() {
   max-height: 340px;
   overflow: hidden;
   border-radius: 6px;
+  border: 1px solid var(--line);
   background: var(--bg-soft);
 }
 
@@ -166,7 +198,7 @@ function handleLoad() {
 }
 
 .wrapper:hover .n-image :deep(img) {
-  transform: scale(1.018);
+  transform: scale(1.02);
 }
 
 .content {
@@ -216,6 +248,7 @@ function handleLoad() {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wrapper,
   .wrapper::before,
   .title,
   .n-image :deep(img),

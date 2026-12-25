@@ -12,10 +12,10 @@
   --sans: "Inter Variable", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, "PingFang SC", monospace;
 
-  /* Surfaces (warm alabaster book paper) */
-  --page: #faf9f5;
+  /* Surfaces (warm linen desk + raised ivory book paper) */
+  --page: #f3f0e8;
   --card: #fdfcf9;
-  --bg-soft: #f3f1ea;
+  --bg-soft: #eae6dc;
   --ice: #f3f5f8;
   --ice-2: #e4e8ef;
   --snow: #eff1f5;
@@ -95,8 +95,8 @@
 
   /* Surfaces */
   --page: #0b0e18;
-  --card: #181c28;
-  --bg-soft: #121622;
+  --card: #151926;
+  --bg-soft: #111522;
   --ice: #1c1f25;
   --ice-2: #262b38;
   --snow: #181c2a;

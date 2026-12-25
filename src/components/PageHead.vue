@@ -99,16 +99,16 @@ const resetSettings = () => {
   showBailey.value = true;
 };
 
-// 北欧厚涂粉彩 + 狐狸橙配色
+// 柔和北欧油画颜料配色
 const satelliteColors = [
-  '#ea5519',
-  '#6d94e6',
-  '#a78bfa',
-  '#58b891',
-  '#f2a679',
-  '#8cb4f5',
-  '#c4a8f0',
-  '#79c2b8',
+  '#d97757',
+  '#7b95b8',
+  '#7d9b8c',
+  '#9d8fb8',
+  '#d9a07e',
+  '#8aa8c7',
+  '#b0a2c7',
+  '#89aba0',
 ];
 
 const getOrbitStyle = (index: number): Record<string, string> => ({
@@ -139,16 +139,23 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .bg {
-  width: 100%;
-  height: 500px;
-  --header-height: 500px;
-  --orbit-center-y: 155px;
-  --planet-size: 180px;
-  --orbit-size: 360px;
+  width: calc(100% - 40px);
+  margin: 0 auto;
+  height: 376px;
+  --header-height: 376px;
+  --orbit-center-y: 106px;
+  --planet-size: 112px;
+  --orbit-size: 230px;
   position: relative;
   overflow: visible;
-  border-radius: 28px;
-  box-shadow: var(--shadow-md);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(20, 20, 19, 0.05),
+    0 12px 28px -14px rgba(32, 28, 22, 0.16);
+}
+
+:global([data-theme="dark"] .bg) {
+  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.65);
 }
 
 /* 厚涂背景画层（独立裁切圆角，不影响 fixed 导航定位） */
@@ -156,8 +163,9 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   z-index: 0;
-  border-radius: 28px;
+  border-radius: 14px;
   overflow: hidden;
+  border: 1px solid var(--line);
   pointer-events: none;
 }
 
@@ -191,8 +199,8 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 64% 66% at 50% 54%,
-    rgba(255, 255, 255, 0.48) 0%,
+    ellipse 64% 66% at 50% 48%,
+    rgba(255, 255, 255, 0.44) 0%,
     rgba(255, 255, 255, 0.14) 64%,
     rgba(255, 255, 255, 0.02) 100%
   );
@@ -201,10 +209,10 @@ onBeforeUnmount(() => {
 
 :global([data-theme="dark"] .stage-veil) {
   background: radial-gradient(
-    ellipse 66% 68% at 50% 54%,
-    rgba(10, 17, 48, 0.46) 0%,
-    rgba(10, 17, 48, 0.22) 64%,
-    rgba(10, 17, 48, 0.08) 100%
+    ellipse 66% 68% at 50% 48%,
+    rgba(10, 17, 48, 0.44) 0%,
+    rgba(10, 17, 48, 0.20) 64%,
+    rgba(10, 17, 48, 0.06) 100%
   );
 }
 
@@ -216,7 +224,7 @@ onBeforeUnmount(() => {
   inset: 0;
   width: 100%;
   height: var(--header-height);
-  border-radius: 28px;
+  border-radius: 14px;
   overflow: hidden;
   z-index: 2;
   transform-style: preserve-3d;
@@ -255,15 +263,15 @@ onBeforeUnmount(() => {
   overflow: hidden;
   border-radius: 100%;
   box-sizing: border-box;
-  border: 6px solid rgba(255, 255, 255, 0.9);
+  border: 4px solid rgba(255, 255, 255, 0.92);
   background: var(--card);
-  box-shadow: 0 20px 44px -16px rgba(14, 24, 48, 0.30);
+  box-shadow: 0 10px 26px -12px rgba(20, 20, 19, 0.24);
   transform: translate(-50%, -50%);
 }
 
 :global([data-theme="dark"] .space_field.mother .planet) {
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.58);
+  border-color: rgba(244, 242, 236, 0.22);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
 }
 
 .space_field.mother .planet::before {
@@ -292,14 +300,14 @@ onBeforeUnmount(() => {
   position: absolute;
   top: 50%;
   left: 100%;
-  width: 44px;
-  height: 44px;
+  width: 16px;
+  height: 16px;
   overflow: hidden;
   border-radius: 100%;
   box-sizing: border-box;
-  border: 3px solid rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.85);
   background: var(--planet-color, var(--accent-warm));
-  box-shadow: 0 8px 18px rgba(14, 24, 48, 0.18);
+  box-shadow: 0 3px 10px rgba(20, 20, 19, 0.14);
   transform: translate(-50%, -50%);
   animation: planet var(--orbit-duration) linear infinite;
 }
@@ -311,7 +319,7 @@ onBeforeUnmount(() => {
   left: -15%;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 68%);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), transparent 68%);
   border-radius: 100%;
   pointer-events: none;
   z-index: 2;
@@ -344,21 +352,21 @@ onBeforeUnmount(() => {
    ============================================= */
 .control-toggle {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 38px;
-  height: 38px;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1px solid var(--frost-line);
   background: var(--frost);
   color: var(--ink);
-  font-size: 16px;
+  font-size: 14px;
   cursor: pointer;
   z-index: 100;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow);
   transition: transform 0.25s ease, background-color 0.25s ease;
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   backdrop-filter: blur(16px) saturate(1.4);
@@ -486,7 +494,7 @@ onBeforeUnmount(() => {
 
 .header-content {
   position: absolute;
-  top: 262px;
+  top: 176px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -516,19 +524,19 @@ onBeforeUnmount(() => {
 }
 
 .name {
-  font-family: var(--display);
-  font-size: 34px;
-  font-weight: 750;
-  margin: 0 0 6px 0;
-  color: #0e1830;
-  letter-spacing: -0.025em;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: #141413;
+  letter-spacing: 0.01em;
   animation: nameFadeIn 0.6s ease forwards;
   opacity: 0;
   transform: translateY(10px);
 }
 
 :global([data-theme="dark"] .name) {
-  color: #f4f5f7;
+  color: #f4f2ec;
   text-shadow: 0 2px 18px rgba(10, 17, 48, 0.45);
 }
 
@@ -538,10 +546,10 @@ onBeforeUnmount(() => {
 
 .zym {
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  color: rgba(14, 24, 48, 0.80);
-  margin: 0 0 12px 0;
+  color: rgba(20, 20, 19, 0.76);
+  margin: 0 0 10px 0;
   position: relative;
   padding: 0 18px;
   animation: nameFadeIn 0.6s ease forwards;
@@ -577,12 +585,12 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--frost);
   border: 1px solid var(--frost-line);
-  color: #0e1830;
+  color: #141413;
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -613,15 +621,15 @@ onBeforeUnmount(() => {
 }
 
 .social-icon svg {
-  width: 19px;
-  height: 19px;
+  width: 16px;
+  height: 16px;
 }
 
 .nav-shell {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 22px;
+  bottom: 16px;
   z-index: 30;
   width: min(92%, 720px);
   margin: 0 auto;
@@ -632,27 +640,34 @@ onBeforeUnmount(() => {
   .bg,
   .stage-media,
   #space {
-    border-radius: 0 0 24px 24px;
+    border-radius: 0 0 14px 14px;
   }
 }
 
 @media (max-width: 768px) {
   .bg {
-    height: 480px;
-    --header-height: 480px;
-    --orbit-center-y: 142px;
-    --planet-size: 150px;
-    --orbit-size: 320px;
+    width: calc(100% - 24px);
+    height: 364px;
+    --header-height: 364px;
+    --orbit-center-y: 98px;
+    --planet-size: 102px;
+    --orbit-size: 210px;
+    border-radius: 14px;
   }
 
-  .name { font-size: 28px; }
-  .zym { font-size: 14px; padding: 0 14px; }
-  .social-icon { width: 36px; height: 36px; }
-  .social-icon svg { width: 18px; height: 18px; }
+  .stage-media,
+  #space {
+    border-radius: 14px;
+  }
+
+  .name { font-size: 25px; }
+  .zym { font-size: 13.5px; padding: 0 14px; }
+  .social-icon { width: 32px; height: 32px; }
+  .social-icon svg { width: 16px; height: 16px; }
   .control-panel { width: 204px; right: 12px; }
-  .control-toggle { width: 34px; height: 34px; font-size: 15px; right: 12px; top: 12px; }
-  .header-content { top: 236px; }
-  .nav-shell { bottom: 18px; width: calc(100% - 20px); }
+  .control-toggle { width: 32px; height: 32px; font-size: 14px; right: 12px; top: 12px; }
+  .header-content { top: 166px; }
+  .nav-shell { bottom: 14px; width: calc(100% - 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

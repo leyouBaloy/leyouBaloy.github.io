@@ -272,14 +272,14 @@ main {
 }
 
 .content {
-  padding-top: 20px;
+  padding-top: 14px;
 }
 
 .section-tabs {
   width: 100%;
   display: flex;
   justify-content: center;
-  margin: 0 auto 28px;
+  margin: 0 auto 20px;
 }
 
 .tab-control {
@@ -401,15 +401,15 @@ main {
 }
 
 .post-wrapper {
-  padding: 0 20px;
-  margin-bottom: 0;
+  padding: 0 16px;
+  margin-bottom: 16px;
 }
 
-/* 瀑布流容器：两列书页栏间距，无边框细线分隔 */
+/* 瀑布流容器：两列独立纸卡，与 PageHead 同处一个物理层级 */
 .waterfall-container {
   display: flex;
   align-items: flex-start;
-  gap: 44px;
+  gap: 20px;
   max-width: 900px;
   margin: 0 auto;
   padding: 0 20px 24px;
@@ -420,7 +420,7 @@ main {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 20px;
 }
 
 /* 移动端：不再用瀑布流 */
@@ -444,20 +444,23 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
-  background-color: var(--solid);
-  color: var(--on-solid);
-  border: 1px solid transparent;
+  height: 40px;
+  background-color: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
   padding: 0 24px;
   cursor: pointer;
-  font: 600 14px/1 var(--sans);
+  font: 600 13.5px/1 var(--sans);
   border-radius: var(--radius-pill);
   margin-bottom: 10px;
-  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .load-more-btn:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--solid) 88%, var(--accent-warm));
+  background-color: var(--card);
+  color: var(--accent-warm-ink);
+  border-color: color-mix(in srgb, var(--accent-warm) 45%, var(--line-strong));
   transform: translateY(-1px);
 }
 
@@ -467,8 +470,10 @@ main {
 }
 
 .load-more-btn:disabled {
-  background-color: var(--chip);
-  color: var(--faint);
+  background-color: var(--bg-soft);
+  color: var(--muted);
+  border-color: var(--line);
+  box-shadow: none;
   cursor: not-allowed;
 }
 

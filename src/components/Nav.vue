@@ -92,12 +92,12 @@ const isActive = (path) => {
   max-width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
-  padding: 5px 7px;
+  padding: 4px 6px;
   font-family: var(--sans);
-  font-size: 14.5px;
+  font-size: 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--frost-line);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow);
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   background-color: var(--frost-strong);
   backdrop-filter: blur(20px) saturate(1.5);
@@ -120,6 +120,7 @@ const isActive = (path) => {
 .nav-blur {
   background-color: var(--frost-strong);
   border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .nav-item {
