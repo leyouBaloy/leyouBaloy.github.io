@@ -1,203 +1,193 @@
 /* =========================================================
- * Liquid Glass design system (统一玻璃拟态设计令牌)
+ * Compatibility Bridge (layered on top of tokens.css)
+ * Maps legacy glass variables & selectors to Nordic Impasto
+ * crisp surfaces while reserving frosted glass for overlays.
  * ========================================================= */
+
 :root {
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-
-  --glass-bg: rgba(255, 255, 255, 0.52);
-  --glass-bg-strong: rgba(255, 255, 255, 0.72);
-  --glass-bg-fallback: rgba(255, 255, 255, 0.94);
-  --glass-border: rgba(255, 255, 255, 0.65);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
-  --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.06);
-  --glass-shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
-  --glass-blur: blur(20px) saturate(180%);
-  --glass-text: #1f2937;
-  --glass-text-muted: #556270;
-  --accent: #2d96bd;
-
-  --page-bg:
-    radial-gradient(1200px 600px at 10% -10%, rgba(125, 211, 252, 0.55), transparent 60%),
-    radial-gradient(900px 500px at 100% 20%, rgba(196, 181, 253, 0.50), transparent 60%),
-    radial-gradient(800px 600px at 0% 100%, rgba(253, 186, 116, 0.35), transparent 60%),
-    linear-gradient(180deg, #eef3f8 0%, #e8edf5 100%);
-}
-
-[data-theme="dark"] {
-  --glass-bg: rgba(24, 32, 52, 0.55);
-  --glass-bg-strong: rgba(30, 41, 64, 0.75);
-  --glass-bg-fallback: rgba(22, 30, 48, 0.96);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
-  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3);
-  --glass-shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --glass-text: #e5edf7;
-  --glass-text-muted: #b6c3d1;
-  --accent: #7dd3fc;
-
-  --page-bg:
-    radial-gradient(1200px 600px at 10% -10%, rgba(56, 189, 248, 0.20), transparent 60%),
-    radial-gradient(900px 500px at 100% 20%, rgba(139, 92, 246, 0.22), transparent 60%),
-    radial-gradient(800px 600px at 0% 100%, rgba(236, 72, 153, 0.12), transparent 60%),
-    linear-gradient(180deg, #0b1020 0%, #0f172a 100%);
+  --page-bg: var(--page);
+  --accent: var(--accent-warm);
+  --glass-bg: var(--card);
+  --glass-bg-strong: var(--bg-soft);
+  --glass-bg-fallback: var(--card);
+  --glass-border: var(--line);
+  --glass-highlight: none;
+  --glass-shadow: var(--shadow);
+  --glass-shadow-hover: var(--shadow-md);
+  --glass-blur: none;
+  --glass-text: var(--ink);
+  --glass-text-muted: var(--muted);
 }
 
 html body,
 html[data-theme="dark"] body {
-  background: var(--page-bg);
-  background-attachment: fixed;
+  background: var(--page);
   min-height: 100vh;
 }
 
-/* 页面主体不再是纯白底板，让玻璃能透出背景 */
 html main,
 html[data-theme="dark"] main {
   background-color: transparent;
 }
 
-/* 通用工具类 */
+/* Deactivate legacy rainbow blob background (removed in Stage 3) */
+.site-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-decor {
+  display: none;
+}
+
+/* Crisp surfaces for standard cards & inline containers */
 .glass,
 html .post-card,
-html .toc-wrapper,
-html .toc-fab,
-html .back-button,
 html .related-card,
 html .comment-placeholder,
 html .article-notice,
-html .share-btn,
-html .llm-copy,
-html .llm-menu,
 html .tab-control,
 html .gossip-month-head,
-html .dark-toggle,
-html .n-back-top {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  color: var(--glass-text);
+html .share-btn,
+html .llm-copy,
+html .back-button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .glass-strong,
-html .toc-wrapper,
-html .llm-menu,
 html .gossip-month-head {
-  background: var(--glass-bg-strong);
+  background: var(--bg-soft);
+}
+
+/* Frosted glass reserved exclusively for true floating overlays */
+html .toc-wrapper,
+html .toc-fab,
+html .llm-menu,
+html .dark-toggle,
+html .n-back-top {
+  background: var(--frost-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass,
-  html .post-card,
   html .toc-wrapper,
   html .toc-fab,
-  html .back-button,
-  html .related-card,
-  html .comment-placeholder,
-  html .article-notice,
-  html .share-btn,
-  html .llm-copy,
   html .llm-menu,
-  html .tab-control,
-  html .gossip-month-head,
   html .dark-toggle,
   html .n-back-top {
-    background: var(--glass-bg-fallback);
+    background: var(--card);
   }
 }
 
-/* 统一圆角 */
+/* Unified radii */
 html .post-card,
-html .toc-wrapper { border-radius: var(--radius-lg); }
+html .toc-wrapper {
+  border-radius: var(--radius-lg);
+}
+
 html .related-card,
 html .comment-placeholder,
 html .article-notice,
 html .tab-control,
-html .gossip-month-head { border-radius: var(--radius-md); }
+html .gossip-month-head,
+html .llm-menu {
+  border-radius: var(--radius-md);
+}
+
 html .share-btn,
 html .llm-copy,
-html .back-button { border-radius: var(--radius-pill); }
-html .llm-menu { border-radius: var(--radius-md); }
+html .back-button {
+  border-radius: var(--radius-pill);
+}
 
-/* 统一悬浮反馈 */
+/* Hover feedback */
 html .post-card,
 html .related-card,
 html .share-btn,
 html .back-button {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
+
 html .post-card:hover,
 html .related-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--glass-border));
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--accent-warm) 35%, var(--line));
 }
+
 html .share-btn:hover,
-html .back-button:hover { background: var(--glass-bg-strong); color: var(--accent); }
+html .back-button:hover {
+  background: var(--bg-soft);
+  color: var(--accent-warm);
+}
 
-/* llm-copy 内部按钮不再重复叠层 */
+/* Prevent nested borders inside llm-copy pill */
 html .llm-copy .share-btn,
-html .llm-copy button { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html .llm-copy button {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 
-/* 卡片内文字对比度 */
+/* Text contrast inside cards */
 html .post-card .content,
 html .post-card .time,
 html .post-card .tag,
-html .related-meta { color: var(--glass-text-muted); }
-html .post-card .title,
-html .related-title { color: var(--glass-text); }
-html .post-card .title:hover { color: var(--accent); }
+html .related-meta {
+  color: var(--muted);
+}
 
-/* 暗色模式下旧的实色覆盖统一改为玻璃 */
+html .post-card .title,
+html .related-title {
+  color: var(--ink);
+}
+
+html .post-card .title:hover {
+  color: var(--accent-warm);
+}
+
+/* Keep dark-mode parity without hardcoded hex overrides */
 html[data-theme="dark"] .post-card,
 html[data-theme="dark"] .post-card:hover,
-html[data-theme="dark"] .toc-wrapper,
 html[data-theme="dark"] .related-card {
-  background: var(--glass-bg);
+  background: var(--card);
 }
-html[data-theme="dark"] .toc-wrapper { background: var(--glass-bg-strong); }
+
+html[data-theme="dark"] .toc-wrapper {
+  background: var(--frost-strong);
+}
 
 @media (prefers-reduced-transparency: reduce) {
-  .glass, html .post-card, html .toc-wrapper, html .related-card { background: var(--glass-bg-fallback); }
+  .glass,
+  html .post-card,
+  html .toc-wrapper,
+  html .toc-fab,
+  html .llm-menu,
+  html .related-card,
+  html .dark-toggle,
+  html .n-back-top {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
-/* ---- Decorative background (BgDecor.vue) ---- */
-.site-shell { position: relative; z-index: 1; }
-.bg-decor {
-  --blob-a: rgba(99, 132, 255, 0.38);
-  --blob-b: rgba(168, 120, 255, 0.32);
-  --blob-c: rgba(45, 150, 189, 0.28);
-  --grain-opacity: 0.06;
-  position: fixed; inset: 0; z-index: 0;
-  pointer-events: none; overflow: hidden; contain: strict;
+@media (prefers-reduced-motion: reduce) {
+  html .post-card,
+  html .related-card,
+  html .share-btn,
+  html .back-button {
+    transition: none;
+  }
 }
-[data-theme="dark"] .bg-decor {
-  --blob-a: rgba(67, 56, 202, 0.30);
-  --blob-b: rgba(126, 34, 206, 0.22);
-  --blob-c: rgba(14, 116, 144, 0.20);
-  --grain-opacity: 0.08;
-}
-.bg-blob {
-  position: absolute; width: 46vw; height: 46vw; max-width: 720px; max-height: 720px;
-  border-radius: 50%; filter: blur(80px); will-change: transform;
-}
-.bg-blob--a { background: radial-gradient(circle, var(--blob-a), transparent 70%); top: -10vh; left: -18vw; animation: bg-drift-a 38s ease-in-out infinite alternate; }
-.bg-blob--b { background: radial-gradient(circle, var(--blob-b), transparent 70%); top: 30vh; right: -20vw; animation: bg-drift-b 46s ease-in-out infinite alternate; }
-.bg-blob--c { background: radial-gradient(circle, var(--blob-c), transparent 70%); bottom: -22vh; left: -10vw; width: 36vw; height: 36vw; animation: bg-drift-c 54s ease-in-out infinite alternate; }
-.bg-grain {
-  position: absolute; inset: 0; opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@keyframes bg-drift-a { to { transform: translate3d(6vw, 8vh, 0) scale(1.08); } }
-@keyframes bg-drift-b { to { transform: translate3d(-5vw, -10vh, 0) scale(0.94); } }
-@keyframes bg-drift-c { to { transform: translate3d(8vw, -6vh, 0) scale(1.1); } }
-@media (prefers-reduced-motion: reduce) { .bg-blob { animation: none; } }

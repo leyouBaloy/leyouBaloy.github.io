@@ -3,6 +3,10 @@ import { createPinia } from "pinia";
 // import naive from "naive-ui";
 
 import App from "./App.vue";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "./assets/tokens.css";
 import "./assets/glass.css";
 import { routes } from "./router";
 

@@ -130,37 +130,38 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* 清新主题的代码块样式 */
+/* Nordic Impasto 代码块样式 */
 .code-block-container {
   margin: 1.5rem 0;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #e3f2fd;
-  box-shadow: 0 2px 12px rgba(227, 242, 253, 0.3);
-  transition: box-shadow 0.3s ease;
+  background: var(--code);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .code-block-container:hover {
-  box-shadow: 0 4px 20px rgba(227, 242, 253, 0.5);
+  box-shadow: var(--shadow-md);
 }
 
 .code-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1rem;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border-bottom: 1px solid #bae6fd;
-  min-height: 44px;
+  padding: 0.65rem 1rem;
+  background: var(--code-head);
+  border-bottom: 1px solid var(--line);
+  min-height: 42px;
 }
 
 .code-language {
-  font-size: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
   font-weight: 600;
-  color: #0369a1;
+  color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
 }
 
 .code-actions {
@@ -173,50 +174,46 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.4rem 0.8rem;
-  background: #ffffff;
-  border: 1px solid #7dd3fc;
+  padding: 0.35rem 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  color: #0369a1;
+  color: var(--ink);
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   font-family: inherit;
-  box-shadow: 0 1px 3px rgba(125, 211, 252, 0.2);
 }
 
 .copy-button:hover:not(:disabled) {
-  background: #f0f9ff;
-  border-color: #0ea5e9;
-  color: #0c4a6e;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 6px rgba(125, 211, 252, 0.4);
+  background: var(--accent-warm-soft);
+  border-color: var(--accent-warm);
+  color: var(--accent-warm-ink);
 }
 
 .copy-button:disabled {
-  color: #059669;
-  border-color: #34d399;
-  background: #ecfdf5;
-  box-shadow: 0 1px 3px rgba(52, 211, 153, 0.2);
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 40%, transparent);
+  background: var(--green-soft);
 }
 
 .code-content {
   position: relative;
   margin: 0;
   overflow-x: auto;
-  background: #ffffff;
+  background: var(--code);
 }
 
 .code-content pre {
   margin: 0 !important;
-  padding: 1.5rem !important;
-  background: #ffffff !important;
+  padding: 1.25rem 1.4rem !important;
+  background: var(--code) !important;
   overflow-x: auto;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  font-family: 'Consolas', 'Monaco', 'Courier New', 'SF Mono', monospace;
-  color: #1f2937;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  font-family: var(--mono);
+  color: var(--ink);
   border: none !important;
 }
 
@@ -309,23 +306,78 @@ onMounted(() => {
   }
 }
 
-/* 滚动条样式（清新配色） */
+/* 深色模式语法高亮 */
+:global([data-theme="dark"] .code-content .token.comment),
+:global([data-theme="dark"] .code-content .token.prolog),
+:global([data-theme="dark"] .code-content .token.doctype),
+:global([data-theme="dark"] .code-content .token.cdata) {
+  color: #8b95a7;
+}
+
+:global([data-theme="dark"] .code-content .token.punctuation) {
+  color: #cbd5e1;
+}
+
+:global([data-theme="dark"] .code-content .token.property),
+:global([data-theme="dark"] .code-content .token.tag),
+:global([data-theme="dark"] .code-content .token.boolean),
+:global([data-theme="dark"] .code-content .token.number),
+:global([data-theme="dark"] .code-content .token.constant),
+:global([data-theme="dark"] .code-content .token.symbol) {
+  color: #82a9ff;
+}
+
+:global([data-theme="dark"] .code-content .token.selector),
+:global([data-theme="dark"] .code-content .token.attr-name),
+:global([data-theme="dark"] .code-content .token.string),
+:global([data-theme="dark"] .code-content .token.char),
+:global([data-theme="dark"] .code-content .token.builtin),
+:global([data-theme="dark"] .code-content .token.inserted) {
+  color: #5bcf98;
+}
+
+:global([data-theme="dark"] .code-content .token.operator),
+:global([data-theme="dark"] .code-content .token.entity),
+:global([data-theme="dark"] .code-content .token.url) {
+  color: #f58d86;
+}
+
+:global([data-theme="dark"] .code-content .token.atrule),
+:global([data-theme="dark"] .code-content .token.attr-value),
+:global([data-theme="dark"] .code-content .token.keyword) {
+  color: #c4b5fd;
+}
+
+:global([data-theme="dark"] .code-content .token.function) {
+  color: #ff9c6e;
+}
+
+:global([data-theme="dark"] .code-content .token.class-name) {
+  color: #7dd3fc;
+}
+
+:global([data-theme="dark"] .code-content .token.regex),
+:global([data-theme="dark"] .code-content .token.important),
+:global([data-theme="dark"] .code-content .token.variable) {
+  color: #eec269;
+}
+
+/* 滚动条样式 */
 .code-content::-webkit-scrollbar {
   height: 6px;
 }
 
 .code-content::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: var(--code);
   border-radius: 3px;
 }
 
 .code-content::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--line-strong);
   border-radius: 3px;
-  border: 1px solid #f8fafc;
 }
 
 .code-content::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--faint);
 }
 </style>

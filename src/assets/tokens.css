@@ -1,0 +1,309 @@
+/* =========================================================
+ * Nordic Impasto × Minimalist UI — Design Tokens & Typography
+ * Reference: DESIGN.md
+ * ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Typography stacks */
+  --display: "Manrope Variable", "Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Inter Variable", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, "PingFang SC", monospace;
+
+  /* Surfaces */
+  --page: #ffffff;
+  --card: #ffffff;
+  --bg-soft: #f5f6f8;
+  --ice: #f3f5f8;
+  --ice-2: #e4e8ef;
+  --snow: #eff1f5;
+  --frost: rgba(255, 255, 255, 0.80);
+  --frost-strong: rgba(255, 255, 255, 0.88);
+  --frost-line: rgba(255, 255, 255, 0.90);
+  --code: #f3f4f7;
+  --code-head: #eaecf1;
+  --code-inline: rgba(234, 85, 25, 0.10);
+  --sky: #b9d4f6;
+  --navy: #0a1130;
+
+  /* Ink & opacity ladder */
+  --ink: #10131c;
+  --text: rgba(16, 19, 28, 0.68);
+  --muted: rgba(16, 19, 28, 0.64);
+  --faint: rgba(16, 19, 28, 0.56);
+
+  /* Lines & subtle fills */
+  --line: rgba(16, 19, 28, 0.086);
+  --line-strong: rgba(16, 19, 28, 0.14);
+  --wash: rgba(16, 19, 28, 0.05);
+  --chip: rgba(16, 19, 28, 0.055);
+
+  /* Brand & semantic accents */
+  --solid: #10131c;
+  --on-solid: #ffffff;
+  --accent-warm: #ea5519;
+  --accent-warm-ink: #b4400d;
+  --accent-warm-soft: #fdf0e9;
+  --blue: #2b66d9;
+  --blue-soft: #edf3fd;
+  --green: #17814f;
+  --green-soft: #e9f6ef;
+  --amber: #946000;
+  --amber-soft: #fbf3e0;
+  --red: #c23730;
+  --red-soft: #fcedec;
+  --selection: rgba(234, 85, 25, 0.18);
+
+  /* Bento pastel gradients */
+  --bento-ice: linear-gradient(180deg, #d5e4f8 0%, #eef4fc 100%);
+  --bento-peach: linear-gradient(180deg, #fbe2dc 0%, #fdf3ee 100%);
+  --bento-lavender: linear-gradient(180deg, #e2dff8 0%, #f4f2fd 100%);
+  --bento-mint: linear-gradient(180deg, #d3ebea 0%, #eef8f7 100%);
+
+  /* Shadows */
+  --shadow: 0 0 0 1px rgba(16, 20, 32, 0.08);
+  --shadow-md: 0 12px 28px -14px rgba(38, 58, 104, 0.28), 0 0 0 1px rgba(24, 36, 68, 0.07);
+  --shadow-window: 0 50px 90px -40px rgba(38, 58, 104, 0.42), 0 18px 36px -24px rgba(38, 58, 104, 0.28), 0 0 0 1px rgba(24, 36, 68, 0.08);
+
+  /* Radii, spacing & containers */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-stage: 32px;
+  --radius-footer: 40px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --wrap-max: 1080px;
+  --stage-max: 1240px;
+  --nav-height: 68px;
+}
+
+[data-theme="dark"],
+.surface-night {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --page: #0b0e18;
+  --card: #181c28;
+  --bg-soft: #121622;
+  --ice: #1c1f25;
+  --ice-2: #262b38;
+  --snow: #181c2a;
+  --frost: rgba(255, 255, 255, 0.055);
+  --frost-strong: rgba(24, 28, 40, 0.84);
+  --frost-line: rgba(255, 255, 255, 0.08);
+  --code: #1d2026;
+  --code-head: #23272f;
+  --code-inline: rgba(255, 122, 66, 0.15);
+  --sky: #1e3f8d;
+
+  /* Ink & opacity ladder */
+  --ink: #f4f5f7;
+  --text: rgba(244, 245, 247, 0.70);
+  --muted: rgba(244, 245, 247, 0.64);
+  --faint: rgba(244, 245, 247, 0.54);
+
+  /* Lines & subtle fills */
+  --line: rgba(255, 255, 255, 0.078);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --wash: rgba(255, 255, 255, 0.067);
+  --chip: rgba(255, 255, 255, 0.078);
+
+  /* Brand & semantic accents */
+  --solid: #f4f5f7;
+  --on-solid: #10131c;
+  --accent-warm: #ff7a42;
+  --accent-warm-ink: #ff9c6e;
+  --accent-warm-soft: rgba(255, 122, 66, 0.13);
+  --blue: #82a9ff;
+  --blue-soft: rgba(107, 155, 255, 0.14);
+  --green: #5bcf98;
+  --green-soft: rgba(63, 191, 134, 0.14);
+  --amber: #eec269;
+  --amber-soft: rgba(240, 192, 98, 0.13);
+  --red: #f58d86;
+  --red-soft: rgba(248, 113, 113, 0.13);
+  --selection: rgba(255, 122, 66, 0.26);
+
+  /* Bento pastel gradients */
+  --bento-ice: linear-gradient(180deg, #1a2536 0%, #14181f 100%);
+  --bento-peach: linear-gradient(180deg, #2e211f 0%, #181617 100%);
+  --bento-lavender: linear-gradient(180deg, #242139 0%, #16161e 100%);
+  --bento-mint: linear-gradient(180deg, #172b2c 0%, #13191b 100%);
+
+  /* Shadows */
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-md: 0 12px 28px -14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-window: 0 50px 90px -40px rgba(0, 0, 0, 0.85), 0 18px 36px -24px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+/* =========================================================
+ * Base Document Typography
+ * ========================================================= */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  background-color: var(--page);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--selection);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--mono);
+}
+
+/* =========================================================
+ * Reusable Design Primitives (for Stages 2–4)
+ * ========================================================= */
+
+.ni-wrap {
+  width: min(var(--wrap-max), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.ni-stage {
+  position: relative;
+  width: min(var(--stage-max), calc(100% - 48px));
+  margin-inline: auto;
+  border-radius: var(--radius-stage);
+  overflow: hidden;
+}
+
+.ni-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ni-grid > * {
+  background: var(--bg-soft);
+}
+
+.ni-frost {
+  background: var(--frost);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid var(--frost-line);
+  box-shadow: var(--shadow-md);
+}
+
+.ni-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: 600 14px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ni-btn--main {
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+.ni-btn--main:hover {
+  background: color-mix(in srgb, var(--solid) 88%, var(--accent-warm));
+}
+
+.ni-btn--soft {
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.ni-btn--soft:hover {
+  background: var(--wash);
+}
+
+.ni-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-xs);
+  font: 550 11.5px/1 var(--sans);
+  background: var(--chip);
+  color: var(--muted);
+}
+
+.ni-tag--warm {
+  background: var(--accent-warm-soft);
+  color: var(--accent-warm-ink);
+}
+
+.ni-tag--blue {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.ni-tag--green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.ni-tag--amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.ni-tag--red {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.ni-num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .ni-wrap,
+  .ni-stage {
+    width: calc(100% - 32px);
+  }
+
+  .ni-stage {
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ni-btn {
+    transition: none;
+  }
+}

@@ -132,7 +132,7 @@
   }
 
   .timeline-item:hover::before {
-    background: rgba(102, 126, 234, 0.05);
+    background: var(--accent-warm-soft);
   }
   
   .timeline-item-content {
@@ -143,22 +143,24 @@
   }
   
   .timeline-item-content time {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
     font-size: 12px;
-    color: #888;
+    color: var(--faint);
     display: block;
     margin-bottom: 4px;
   }
   
   .title {
     font-size: 16px;
-    color: #333;
+    color: var(--ink);
     margin-bottom: 6px;
     line-height: 1.4;
   }
 
   .excerpt {
     margin: 0 0 8px;
-    color: #6b7280;
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
   }
@@ -174,20 +176,20 @@
   }
 
   :global([data-theme="dark"] .timeline-item-content .title) {
-    color: #e5e7eb;
+    color: var(--ink);
   }
 
   :global([data-theme="dark"] .timeline-item-content time) {
-    color: #9ca3af;
+    color: var(--faint);
   }
 
   :global([data-theme="dark"] .timeline-item-content .excerpt) {
-    color: #9ca3af;
+    color: var(--muted);
   }
 
   :global([data-theme="dark"] .timeline-item-content .tag) {
-    background: #374151;
-    color: #d1d5db;
+    background: var(--chip);
+    color: var(--muted);
   }
 
   /* Softer amber highlight for dark mode — less harsh than bright yellow */
@@ -207,20 +209,20 @@
   .tag {
     font-size: 12px;
     padding: 2px 8px;
-    background: #f0f2f5;
-    color: #666;
-    border-radius: 12px;
-    transition: all 0.2s ease;
+    background: var(--chip);
+    color: var(--muted);
+    border-radius: var(--radius-xs);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
   
   .tag:hover {
-    background: #667eea;
-    color: white;
+    background: var(--accent-warm);
+    color: #fff;
   }
   
   .tag.highlight {
-    background: #667eea;
-    color: white;
+    background: var(--accent-warm);
+    color: #fff;
   }
   
   .circle {
@@ -230,21 +232,21 @@
     left: calc(var(--timeline-axis-x, 24px) - 6px);
     width: 12px;
     height: 12px;
-    background-color: #fff;
-    border: 2px solid #d3d3d3;
+    background-color: var(--card);
+    border: 2px solid var(--line-strong);
     border-radius: 50%;
     top: 39px;
     transition: all 0.2s ease;
   }
   
   .timeline-item:hover .circle {
-    background-color: #667eea;
-    border-color: #667eea;
+    background-color: var(--accent-warm);
+    border-color: var(--accent-warm);
     transform: scale(1.2);
   }
 
   :global([data-theme="dark"] .timeline-item .circle) {
-    background-color: #1f2937;
-    border-color: #4b5563;
+    background-color: var(--card);
+    border-color: var(--line-strong);
   }
   </style>

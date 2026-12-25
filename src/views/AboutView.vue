@@ -136,65 +136,70 @@ main {
 }
 
 .section-title {
+  font-family: var(--display);
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 750;
+  letter-spacing: -0.025em;
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 3px solid transparent;
-  background: linear-gradient(90deg, #667eea, #764ba2) border-box;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  border-bottom: 2px solid var(--accent-warm);
+  color: var(--ink);
+  background: none;
+  -webkit-text-fill-color: initial;
   display: inline-block;
 }
 
 .intro-text {
-  font-size: 16px;
-  color: #666;
+  font-size: 15.5px;
+  color: var(--muted);
   line-height: 1.8;
   margin-bottom: 30px;
 }
 
 .site-intro {
-  background: #f8f9fa;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 30px;
-  border-left: 4px solid #667eea;
+  padding: 28px 30px;
+  border-left: 3px solid var(--accent-warm);
 }
 
 .site-intro p {
   margin-bottom: 15px;
   line-height: 1.8;
-  color: #444;
+  color: var(--text);
 }
 
 .site-intro a {
-  color: #667eea;
+  color: var(--accent-warm-ink);
   text-decoration: none;
-  transition: color 0.3s;
+  transition: opacity 0.2s ease;
 }
 
 .site-intro a:hover {
-  color: #764ba2;
+  text-decoration: underline;
+  opacity: 0.85;
 }
 
 .site-intro strong {
-  color: #667eea;
+  color: var(--ink);
 }
 
 .tech-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin: 20px 0;
 }
 
 .tech-tag {
-  padding: 6px 14px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-radius: 20px;
-  font-size: 13px;
+  padding: 5px 12px;
+  background: var(--accent-warm-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-warm) 20%, transparent);
+  color: var(--accent-warm-ink);
+  border-radius: var(--radius-xs);
+  font-family: var(--mono);
+  font-size: 12.5px;
   font-weight: 500;
 }
 
@@ -210,107 +215,117 @@ main {
   flex-direction: column;
   align-items: center;
   padding: 12px 20px;
-  background: white;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .history-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--accent-warm) 35%, var(--line));
 }
 
 .history-item.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: var(--solid);
+  border-color: transparent;
+  color: var(--on-solid);
 }
 
 .history-item .year {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   font-size: 14px;
 }
 
 .history-item .desc {
   font-size: 12px;
-  opacity: 0.7;
+  opacity: 0.72;
   margin-top: 4px;
 }
 
 .cta-buttons {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   margin-top: 25px;
 }
 
 .btn {
-  padding: 12px 28px;
-  border-radius: 25px;
+  padding: 11px 24px;
+  border-radius: var(--radius-pill);
   text-decoration: none;
+  font-size: 14px;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: var(--solid);
+  color: var(--on-solid);
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  background: color-mix(in srgb, var(--solid) 88%, var(--accent-warm));
+  transform: translateY(-2px);
 }
 
 .btn-secondary {
-  background: white;
-  color: #667eea;
-  border: 2px solid #667eea;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
 }
 
 .btn-secondary:hover {
-  background: #667eea;
-  color: white;
+  border-color: var(--accent-warm);
+  color: var(--accent-warm-ink);
+  transform: translateY(-2px);
 }
 
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .skill-card {
-  background: white;
-  padding: 25px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 24px 20px;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .skill-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--accent-warm) 35%, var(--line));
 }
 
 .skill-icon {
-  font-size: 36px;
-  margin-bottom: 15px;
+  font-size: 32px;
+  margin-bottom: 12px;
 }
 
 .skill-card h3 {
-  margin: 0 0 10px 0;
-  color: #333;
+  margin: 0 0 8px 0;
+  color: var(--ink);
   font-size: 16px;
 }
 
 .skill-card p {
   margin: 0;
-  color: #666;
+  color: var(--muted);
   font-size: 13px;
 }
 
 .guestbook-tip {
-  color: #666;
+  color: var(--muted);
   margin-bottom: 20px;
 }
 

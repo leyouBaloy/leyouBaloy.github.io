@@ -39,6 +39,17 @@
 - [x] **暗色样式补齐** - 为文章分享按钮和相关推荐补充暗色模式样式
 - [x] **搜索命中片段** - 搜索结果展示正文命中上下文，方便判断是否打开文章
 
+## 重点规划：全站视觉改版（Nordic Impasto × Minimalist UI）
+
+目标：全站统一为「北欧厚涂绘本插画 × 极简现代软件 UI」风格（参考 `kettu.sh` 与 `noon-day.webp`），完整规范见 [DESIGN.md](./DESIGN.md)。
+
+- [x] **视觉规范落盘** - 新建 `DESIGN.md`，并在 `AGENTS.md` / `BLOG_TODO.md` 中建档关联
+- [x] **阶段一：设计令牌与字体底座** - 重构 `src/assets/glass.css` 为冷白/深墨 + 狐狸橙语义令牌，接入 `Manrope` / `Inter` / `JetBrains Mono` 字体栈
+- [x] **阶段二：厚涂油画背景素材集** - 制作/整理晴日、正午、黄昏、蓝调、深夜浅/深双套 `.webp` 插画存入 `public/images/paint/`
+- [x] **阶段三：全局框架换肤（保留原骨架）** - 保留 `900px` 骨架、`PageHead` 3D 轨道头像/设置面板/悬浮胶囊 `Nav`、右下角主题钮与紧凑 `Foot`，统一替换为厚涂插画皮肤与北欧语义令牌
+- [x] **阶段四：全站页面统一焕新（保留原骨架）** - 统一 `HomeView`、`PostView`（含 `MarkdownRenderer` / `CodeBlock` / `TableOfContents` / `GlassComments`）、`ArchiveView`、`MediaView`、`LinksView`、`AboutView`、`GossipCard` / `GossipStats` / `StatsPanel` / `TimelineItem` / `ShowCard`
+- [x] **阶段五：双主题与响应式验收** - 桌面/移动端截图走查、浅深色联动、文字对比度与 `prefers-reduced-motion` 检查
+
 ## 后续可继续做
 
 - [ ] **搜索体验升级** - 搜索关键词在命中片段中高亮显示
@@ -74,3 +85,7 @@
 - 2026-03-12: 完成暗色模式支持（跟随系统+手动切换）
 - 2026-03-12: 代码块复制按钮已有
 - 2026-05-08: 完成 TODO 巡检，补齐全文搜索、RSS、sitemap、阅读信息、分享、过期提示、相关推荐和若干现有功能优化
+- 2026-12-25: 确定全站视觉改版方向（北欧厚涂绘本插画 × 极简现代 UI，参考 kettu.sh），新增 DESIGN.md 并在 AGENTS.md / BLOG_TODO.md 建档
+- 2026-12-25: 完成阶段一（设计令牌与字体底座）：接入自托管 `Manrope` / `Inter` / `JetBrains Mono` 可变字体，新建 `src/assets/tokens.css`，重构 `src/assets/glass.css` 为语义桥接层并收敛 `App.vue` 与等宽字体样式
+- 2026-12-25: 调整阶段三为「只换风格皮肤、不换博客骨架」：完整恢复 `900px` 主栏、`PageHead` 3D 轨道头像/宇宙设置/悬浮胶囊 `Nav`、右下角主题钮与紧凑 `Foot` 骨架，保留厚涂油画素材、北欧色板与字体栈皮肤
+- 2026-12-25: 完成阶段四与阶段五：统一文章页、代码块（含深色语法高亮）、归档、见闻录、关于我、碎碎念、统计、评论与时间轴组件至北欧厚涂 × 狐狸暖橙令牌，保留全部原有骨架与文案

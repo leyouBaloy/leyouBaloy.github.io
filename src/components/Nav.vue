@@ -1,5 +1,5 @@
 <template>
-<transition name="nav-transition">
+  <transition name="nav-transition">
     <nav :class="['nav', { 'hidden': expandNav }]">
       <router-link
         v-for="(item, index) in navItems"
@@ -26,7 +26,7 @@
     </nav>
   </transition>
 
-    <transition name="nav-transition">
+  <transition name="nav-transition">
     <nav v-if="expandNav" :class="['nav', 'nav-fix-top', 'nav-blur']">
       <router-link
         v-for="(item, index) in navItems"
@@ -60,13 +60,10 @@ import { NIcon } from 'naive-ui';
 import { useRoute } from 'vue-router';
 import { Home, Archive, Person, Book, Link } from '@vicons/ionicons5';
 
-const props = defineProps({
-  // fixed: Boolean,
-  // blur: Boolean
+defineProps({
   expandNav: Boolean
 });
 
-// 定义导航项
 const navItems = shallowRef([
   { name: '主页', path: '/', icon: Home },
   { name: '归档', path: '/archive', icon: Archive },
@@ -77,14 +74,11 @@ const navItems = shallowRef([
 
 const route = useRoute();
 
-
-// 检查当前路由是否匹配
 const isActive = (path) => {
   const current = route.path.replace(/\/+$/, '') || '/';
   if (path === '/') return current === '/';
   return current === path || current.startsWith(path + '/');
 };
-
 </script>
 
 <style scoped>
@@ -93,38 +87,39 @@ const isActive = (path) => {
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
-  padding: 6px 8px;
-  font-size: 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  transition: all 0.3s ease; /* 添加过渡效果 */
-  background-color: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  padding: 5px 7px;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--frost-line);
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--frost-strong);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
   overflow: visible;
 }
 
 .hidden {
-  visibility: hidden; /* 隐藏元素但保留占位 */
+  visibility: hidden;
 }
 
 .nav-fix-top {
   position: fixed;
-  top: 0;
+  top: 10px;
   left: 50%;
-  top: 8px;
   transform: translateX(-50%);
   z-index: 1000;
 }
 
 .nav-blur {
-  background-color: rgba(255, 255, 255, 0.72);
+  background-color: var(--frost-strong);
+  border-color: var(--line-strong);
 }
 
 .nav-item {
@@ -135,11 +130,12 @@ const isActive = (path) => {
   min-width: 0;
   min-height: 34px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   text-decoration: none;
-  color: #333;
-  transition: color 0.3s ease, background-color 0.3s ease;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.2s ease, background-color 0.2s ease;
   white-space: nowrap;
   flex: 0 0 auto;
 }
@@ -150,96 +146,67 @@ const isActive = (path) => {
 
 @media (hover: hover) {
   .nav-item:not(.active):hover {
-    color: #2d96bd;
+    color: var(--accent-warm);
+    background-color: var(--wash);
   }
 }
 
 .nav-item.active {
-  color: #2d96bd;
-  background-color: rgba(45, 150, 189, 0.12);
+  color: var(--accent-warm-ink);
+  background-color: var(--accent-warm-soft);
+  font-weight: 600;
 }
 
 /* 过渡动画 */
-.nav-transition-enter-active, .nav-transition-leave-active {
-  transition: all 0.3s ease;
+.nav-transition-enter-active,
+.nav-transition-leave-active {
+  transition: transform 0.28s ease, opacity 0.28s ease;
 }
-.nav-transition-enter-from, .nav-transition-leave-to {
+
+.nav-transition-enter-from,
+.nav-transition-leave-to {
   transform: translateY(-100%);
+  opacity: 0;
 }
 
 .nav-transition-enter-from.nav-fix-top,
 .nav-transition-leave-to.nav-fix-top {
   transform: translate(-50%, -120%);
-}
-
-a {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: #333;
-  transition: color 0.3s ease;
-}
-
-:global([data-theme="dark"] .nav) {
-  background-color: rgba(24, 34, 53, 0.86);
-  border: 1px solid rgba(148, 163, 184, 0.20);
-  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
-}
-
-:global([data-theme="dark"] .nav-blur) {
-  background-color: rgba(15, 23, 42, 0.92);
-}
-
-:global([data-theme="dark"] .nav-item) {
-  color: #dbeafe;
-}
-
-:global([data-theme="dark"] .nav-item:not(.active):hover) {
-  color: #7dd3fc;
-}
-
-:global([data-theme="dark"] .nav-item.active) {
-  color: #38bdf8;
-  background-color: rgba(56, 189, 248, 0.14);
+  opacity: 0;
 }
 
 .nav-travel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 auto;
   width: 34px;
   height: 34px;
-  justify-content: center;
-  border-radius: 999px;
-  color: #333;
-  opacity: 0.88;
-  transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  opacity: 0.85;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
+
 .nav-travel-icon {
   display: block;
   flex: 0 0 auto;
   width: 18px;
   height: 18px;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.55));
 }
+
 @media (hover: hover) {
   .nav-travel:hover {
     opacity: 1;
-    color: #2d96bd;
-    background-color: rgba(45, 150, 189, 0.12);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    color: var(--accent-warm);
+    background-color: var(--accent-warm-soft);
     transform: translateY(-1px);
-    filter: brightness(1.08);
   }
 }
-:global([data-theme="dark"] .nav-travel) {
-  color: #dbeafe;
-}
-:global([data-theme="dark"] .nav-travel .nav-travel-icon) {
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12));
-}
-:global([data-theme="dark"] .nav-travel:hover) {
-  color: #7dd3fc;
-  background-color: rgba(56, 189, 248, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+:global([data-theme="dark"] .nav) {
+  border-color: var(--line-strong);
 }
 
 @media (max-width: 520px) {
@@ -248,15 +215,15 @@ a {
     grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
     gap: 4px;
     width: 100%;
-    padding: 6px;
-    font-size: 14px;
+    padding: 5px 6px;
+    font-size: 13.5px;
     border-radius: 18px;
   }
 
   .nav-item {
     width: 100%;
-    gap: 4px;
-    padding: 0 6px;
+    gap: 3px;
+    padding: 0 4px;
     min-height: 32px;
   }
 
@@ -275,9 +242,18 @@ a {
   }
 
   .nav-fix-top {
-    top: 4px;
-    width: calc(100% - 8px);
+    top: 6px;
+    width: calc(100% - 12px);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav-item,
+  .nav-travel,
+  .nav-transition-enter-active,
+  .nav-transition-leave-active {
+    transition: none;
+  }
+}
 </style>

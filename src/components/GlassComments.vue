@@ -210,13 +210,13 @@ watch(() => props.term, load);
 .gc-item:last-child { border-bottom: 0; }
 .gc-replies { margin: var(--space-2) 0 0 44px; padding-left: var(--space-3); border-left: 2px solid var(--glass-border); }
 :deep(.gc-card) { display: flex; gap: 12px; padding: var(--space-2); border-radius: var(--radius-md); }
-:deep(.gc-card.is-bot) { background: linear-gradient(135deg, rgba(56,189,248,.10), rgba(139,92,246,.10)); }
+:deep(.gc-card.is-bot) { background: var(--accent-warm-soft); }
 :deep(.gc-avatar), .gc-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; object-fit: cover; box-shadow: var(--glass-shadow); }
 .gc-avatar.sm { width: 24px; height: 24px; }
 :deep(.gc-main) { min-width: 0; flex: 1; }
 :deep(.gc-meta) { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
 :deep(.gc-name) { font-weight: 600; color: var(--glass-text); text-decoration: none; }
-:deep(.gc-badge) { font-size: 10px; font-weight: 700; letter-spacing: .5px; padding: 1px 6px; border-radius: var(--radius-pill); color: #fff; background: linear-gradient(135deg, #38bdf8, #8b5cf6); }
+:deep(.gc-badge) { font-size: 10px; font-weight: 700; letter-spacing: .5px; padding: 1px 6px; border-radius: var(--radius-pill); color: #fff; background: var(--accent-warm); }
 :deep(.gc-time) { color: var(--glass-text-muted); text-decoration: none; }
 :deep(.gc-body) { font-size: 15px; line-height: 1.7; word-break: break-word; margin-top: 2px; }
 :deep(.gc-body p) { margin: 4px 0; }

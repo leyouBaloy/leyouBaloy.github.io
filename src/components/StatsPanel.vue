@@ -188,11 +188,11 @@
                                                                                                                           }
                                                                                                                         
                                                                                                                         .bar-fill.year {
-                                                                                                                            background: linear-gradient(90deg, #667eea, #764ba2);
+                                                                                                                            background: var(--accent-warm);
                                                                                                                           }
                                                                                                                         
                                                                                                                         .bar-fill.tag {
-                                                                                                                            background: linear-gradient(90deg, #2d96bd, #7dd3fc);
+                                                                                                                            background: var(--blue);
                                                                                                                           }
                                                                                                                         
                                                                                                                         .bar-count {

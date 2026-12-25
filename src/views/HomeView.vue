@@ -92,7 +92,7 @@
       </div>
 
       <Foot />
-      <n-back-top :right="20" :bottom="140" />
+      <n-back-top :right="20" :bottom="84" />
     </div>
   </main>
 </template>
@@ -272,18 +272,44 @@ main {
 }
 
 .content {
-  /* padding: 0 10px; */
-  padding-top: 10px;
+  padding-top: 20px;
 }
 
 .section-tabs {
-  width: calc(100% - 40px);
-  margin: 0 auto 22px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 28px;
 }
 
-.tab-control {   display: grid;   grid-template-columns: repeat(2, minmax(0, 1fr));   gap: 4px;   padding: 4px;   border-radius: 14px;   background: rgba(255, 255, 255, 0.42);   border: 1px solid rgba(255, 255, 255, 0.55);   box-shadow:     0 8px 24px rgba(15, 23, 42, 0.08),     inset 0 1px 0 rgba(255, 255, 255, 0.65);   backdrop-filter: saturate(180%) blur(18px);   -webkit-backdrop-filter: saturate(180%) blur(18px); }
+.tab-control {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  width: min(320px, 100%);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
 
-.tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 12px; border: 0; border-radius: 11px; background: transparent; color: rgba(37, 42, 49, 0.72); cursor: pointer; font-size: 14px; font-weight: 700; line-height: 1; transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
 
 .tab-btn small {
   color: inherit;
@@ -292,14 +318,30 @@ main {
   opacity: 0.72;
 }
 
-.tab-btn:hover { background: rgba(255, 255, 255, 0.28); color: #252a31; }
+.tab-btn:hover {
+  color: var(--ink);
+}
 
-.tab-btn.active { background: rgba(255, 255, 255, 0.78); color: #2d96bd; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.tab-btn.active {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.tab-btn.active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-warm);
+  flex-shrink: 0;
+}
 
 .gossip-list {
   max-width: 860px;
   margin: 0 auto 20px;
-  padding: 0 20px;
+  padding: 0;
 }
 
 .gossip-month + .gossip-month {
@@ -308,32 +350,36 @@ main {
 
 .gossip-month-head {
   position: sticky;
-  top: 54px;
+  top: 62px;
   z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin: 0 0 8px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: var(--frost-strong);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: saturate(1.4) blur(16px);
+  backdrop-filter: saturate(1.4) blur(16px);
+  box-shadow: var(--shadow);
 }
 
 .gossip-month-label {
-  color: #2d96bd;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  color: var(--accent-warm-ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .gossip-month-count {
-  color: #8a96a0;
+  color: var(--faint);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .gossip-month-body {
@@ -359,10 +405,10 @@ main {
 .waterfall-container {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-5);
+  gap: 20px;
   max-width: 900px;
   margin: 0 auto;
-  padding: 0 var(--space-5) var(--space-5);
+  padding: 0 20px 20px;
 }
 
 .waterfall-col {
@@ -370,7 +416,7 @@ main {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: 20px;
 }
 
 /* 移动端：不再用瀑布流 */
@@ -381,11 +427,10 @@ main {
 }
 
 .pagination-container {
-  /* margin-top: 20px; */
   text-align: center;
+  padding: 8px 0 12px;
 
-  span{
-    /* 文字居中 */
+  span {
     display: inline-block;
     vertical-align: middle;
   }
@@ -395,73 +440,54 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  background-color: #2d96bd;
-  color: #fff;
+  height: 42px;
+  background-color: var(--solid);
+  color: var(--on-solid);
   border: 1px solid transparent;
-  padding: 10px 20px;
+  padding: 0 24px;
   cursor: pointer;
+  font: 600 14px/1 var(--sans);
   border-radius: var(--radius-pill);
   margin-bottom: 10px;
-  transition: transform 0.3s ease-in-out, background-color 0.3s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
 }
 
-.load-more-btn:hover {
-  transform: scale(1.05);
+.load-more-btn:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--solid) 88%, var(--accent-warm));
+  transform: translateY(-1px);
 }
 
 .load-more-btn img {
-  /* 图片与文字的间距 */
   margin-left: 10px;
-  height: 20px; /* 调整图片高度适配按钮 */
+  height: 20px;
 }
 
 .load-more-btn:disabled {
+  background-color: var(--chip);
+  color: var(--faint);
   cursor: not-allowed;
-  opacity: 0.6;
 }
 
 .loading-btn {
-  background-color: #fff;
-  color: #2d96bd;
-  border-color: #2d96bd;
+  background-color: var(--bg-soft);
+  color: var(--ink);
+  border-color: var(--line);
 }
-
-:global([data-theme="dark"] .gossip-month-head) {
-  background: rgba(24, 34, 53, 0.92);
-  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35);
-}
-
-:global([data-theme="dark"] .gossip-month-label) {
-  color: #7dd3fc;
-}
-
-:global([data-theme="dark"] .gossip-month-count) {
-  color: #94a3b8;
-}
-
-:global([data-theme="dark"] .section-tabs .tab-control) { background: rgba(24, 34, 53, 0.55); border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
-
-:global([data-theme="dark"] .section-tabs .tab-btn) { color: rgba(216, 226, 236, 0.72); }
-
-:global([data-theme="dark"] .section-tabs .tab-btn:hover) { background: rgba(255, 255, 255, 0.06); color: #d8e2ec; }
-
-:global([data-theme="dark"] .section-tabs .tab-btn.active) { background: rgba(45, 58, 82, 0.85); color: #7dd3fc; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
 
 @media screen and (max-width: 500px) {
   .section-tabs {
-    width: calc(100% - 24px);
+    width: 100%;
     margin-bottom: 18px;
   }
 
-  .tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 12px; border: 0; border-radius: 11px; background: transparent; color: rgba(37, 42, 49, 0.72); cursor: pointer; font-size: 14px; font-weight: 700; line-height: 1; transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease; }
-
-  .tab-btn small {
-    font-size: 11px;
+  .tab-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
   }
 
   .gossip-list {
-    padding: 0 12px;
+    padding: 0;
   }
 
   .gossip-month-body {
@@ -469,7 +495,7 @@ main {
   }
 
   .gossip-month-head {
-    top: 46px;
+    top: 56px;
     padding: 6px 10px;
   }
 

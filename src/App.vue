@@ -6,13 +6,12 @@ import { computed, ref, onMounted, onUnmounted } from 'vue';
 import { NIcon } from 'naive-ui';
 import { MoonOutline, SunnyOutline } from '@vicons/ionicons5';
 import PageHead from "@/components/PageHead.vue";
-import BgDecor from "@/components/BgDecor.vue";
+import { useTheme } from "@/composables/useTheme";
 
 const route = useRoute()
 inject();
 
-// 暗色模式
-const isDark = ref(false);
+const { isDark, initTheme, toggleTheme } = useTheme();
 const themeIcon = computed(() => isDark.value ? SunnyOutline : MoonOutline);
 
 // 图片灯箱
@@ -20,16 +19,7 @@ const lightboxImage = ref<string | null>(null);
 const showPageHead = computed(() => route.meta.showPageHead === true);
 
 onMounted(() => {
-  // 检查本地存储和系统主题
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme) {
-    isDark.value = savedTheme === 'dark';
-  } else {
-    isDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  applyTheme();
-  
-  // 添加图片点击事件监听
+  initTheme();
   document.addEventListener('click', handleImageClick);
 });
 
@@ -48,20 +38,9 @@ const handleImageClick = (e: MouseEvent) => {
 const closeLightbox = () => {
   lightboxImage.value = null;
 };
-
-const toggleDark = () => {
-  isDark.value = !isDark.value;
-  localStorage.setItem('theme', isDark.value ? 'dark' : 'light');
-  applyTheme();
-};
-
-const applyTheme = () => {
-  document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
-};
 </script>
 
 <template>
-  <BgDecor />
   <div class="site-shell">
     <PageHead v-if="showPageHead" />
 
@@ -79,29 +58,25 @@ const applyTheme = () => {
     </div>
   </div>
   <SpeedInsights/>
-  
+
   <!-- 暗色模式切换按钮 -->
   <button
     class="dark-toggle"
-    @click="toggleDark"
+    @click="toggleTheme"
     :title="isDark ? '切换亮色' : '切换暗色'"
     :aria-label="isDark ? '切换亮色' : '切换暗色'"
   >
-    <n-icon :size="22" :component="themeIcon" />
+    <n-icon :size="20" :component="themeIcon" />
   </button>
-  
+
   <!-- 图片灯箱 -->
   <div v-if="lightboxImage" class="lightbox" @click="closeLightbox">
     <img :src="lightboxImage" class="lightbox-img" @click.stop />
-    <button class="lightbox-close">✕</button>
+    <button class="lightbox-close" aria-label="关闭预览">✕</button>
   </div>
 </template>
 
 <style scoped>
-* {
-  font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
-}
-
 .footer {
   display: block;
   margin: auto;
@@ -109,31 +84,32 @@ const applyTheme = () => {
 </style>
 
 <style>
-/* 暗色模式切换按钮 */
+/* 暗色模式切换按钮（北欧磨砂风格） */
 .dark-toggle {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.88);
-  color: #3730a3;
+  border: 1px solid var(--line-strong);
+  background: var(--frost-strong);
+  color: var(--ink);
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.22);
+  box-shadow: var(--shadow-md);
   z-index: 9999;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(12px);
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dark-toggle:hover {
   transform: translateY(-2px) scale(1.04);
-  background: #fff;
-  box-shadow: 0 14px 34px rgba(79, 70, 229, 0.30);
+  color: var(--accent-warm);
+  border-color: color-mix(in srgb, var(--accent-warm) 35%, var(--line-strong));
 }
 
 /* 图片灯箱 */
@@ -143,21 +119,22 @@ const applyTheme = () => {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(10, 17, 48, 0.88);
+  backdrop-filter: blur(6px);
   z-index: 99999;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: zoom-out;
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.25s ease;
 }
 
 .lightbox-img {
   max-width: 90%;
   max-height: 90%;
   object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  box-shadow: var(--shadow-window);
 }
 
 .lightbox-close {
@@ -167,16 +144,16 @@ const applyTheme = () => {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  font-size: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.14);
+  color: #f4f5f7;
+  font-size: 18px;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background-color 0.2s ease;
 }
 
 .lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.26);
 }
 
 @keyframes fadeIn {
@@ -185,17 +162,26 @@ const applyTheme = () => {
 }
 
 body {
-  background-color: #DDD;
+  background-color: var(--page);
+  color: var(--ink);
 }
 
 main {
-  background-color: #FFFFFF;
+  background-color: transparent;
+  color: var(--ink);
 }
 
 .site-shell {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
+  padding-top: 12px;
+}
+
+@media (max-width: 924px) {
+  .site-shell {
+    padding-top: 0;
+  }
 }
 
 .page-stage {
@@ -205,7 +191,7 @@ main {
 
 .page-switch-enter-active,
 .page-switch-leave-active {
-  transition: opacity 0.14s ease, transform 0.14s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
 .page-switch-enter-from {
@@ -227,75 +213,61 @@ main {
 
 /* 暗色模式 */
 [data-theme="dark"] body {
-  background-color: #101325;
+  background-color: var(--page);
 }
 
 [data-theme="dark"] main {
-  background-color: #111827;
-  color: #e5edf7;
+  background-color: transparent;
+  color: var(--ink);
 }
 
 [data-theme="dark"] .media-card,
 [data-theme="dark"] .about-section,
 [data-theme="dark"] .site-intro {
-  background-color: #1f2937;
+  background-color: var(--card);
 }
 
 [data-theme="dark"] .post-title,
 [data-theme="dark"] .media-title,
 [data-theme="dark"] .section-title {
-  color: #e0e0e0;
+  color: var(--ink);
 }
 
 [data-theme="dark"] .post-excerpt,
 [data-theme="dark"] .media-excerpt,
 [data-theme="dark"] .post-info,
 [data-theme="dark"] .zym {
-  color: #9ca3af;
+  color: var(--muted);
 }
 
 [data-theme="dark"] .post-tag {
-  background-color: #374151;
-  color: #e0e0e0;
-}
-
-[data-theme="dark"] .load-more-btn {
-  background-color: #374151;
-  color: #e0e0e0;
-}
-
-[data-theme="dark"] .nav,
-[data-theme="dark"] .nav-fix-top {
-  background-color: rgba(31, 41, 55, 0.9) !important;
-}
-
-[data-theme="dark"] .nav-item {
-  color: #e0e0e0;
+  background-color: var(--chip);
+  color: var(--ink);
 }
 
 [data-theme="dark"] .footer {
-  color: #9ca3af;
+  color: var(--muted);
 }
 
 [data-theme="dark"] .dark-toggle {
-  background: rgba(15, 23, 42, 0.88);
-  color: #fde68a;
-  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+  background: var(--frost-strong);
+  color: var(--accent-warm);
+  border-color: var(--line-strong);
 }
 
 [data-theme="dark"] .dark-toggle:hover {
-  background: #1e293b;
-  box-shadow: 0 14px 34px rgba(2, 6, 23, 0.55);
+  background: var(--card);
+  border-color: color-mix(in srgb, var(--accent-warm) 40%, var(--line-strong));
 }
 
-/* 评论区暗色 */
 [data-theme="dark"] .giscus {
-  background-color: #1f2937;
+  background-color: var(--card);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .page-switch-enter-active,
-  .page-switch-leave-active {
+  .page-switch-leave-active,
+  .dark-toggle {
     transition: none;
   }
 }
@@ -306,7 +278,7 @@ main {
 .giscus {
   max-width: 900px;
   margin: auto;
-  background-color: #fff;
+  background-color: var(--card);
   padding: 0 20px;
   box-sizing: border-box;
 }

@@ -179,13 +179,13 @@ defineExpose({ hideToc });
   top: 100px;
   width: 220px;
   max-height: calc(100vh - 140px);
-  background: var(--glass-bg-strong);
+  background: var(--frost-strong);
   border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  border: 1px solid var(--glass-border);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  z-index: 1000;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  z-index: 980;
   display: flex;
   flex-direction: column;
   transition: all 0.3s ease;
@@ -239,14 +239,14 @@ defineExpose({ hideToc });
 }
 
 .toc-header {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: #999;
+  color: var(--faint);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--line);
 }
 
 .toc-nav {
@@ -259,38 +259,38 @@ defineExpose({ hideToc });
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 6px;
+  padding: 5px 7px;
   border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
-  color: #555;
-  transition: all 0.2s ease;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
   line-height: 1.4;
   position: relative;
 }
 
 .toc-item:hover {
-  background: #f5f5f5;
-  color: #333;
+  background: var(--wash);
+  color: var(--ink);
 }
 
 .toc-item.active {
-  color: #667eea;
-  font-weight: 500;
-  background: rgba(102, 126, 234, 0.08);
+  color: var(--accent-warm-ink);
+  font-weight: 600;
+  background: var(--accent-warm-soft);
 }
 
 .toc-item.active .toc-indicator {
-  background: #667eea;
+  background: var(--accent-warm);
 }
 
 .toc-indicator {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #ccc;
+  background: var(--line-strong);
   flex-shrink: 0;
-  transition: background 0.2s;
+  transition: background-color 0.2s ease;
 }
 
 .toc-item.level-2 {
@@ -299,14 +299,14 @@ defineExpose({ hideToc });
 
 .toc-item.level-3 {
   font-size: 12px;
-  color: #777;
+  color: var(--muted);
 }
 
 .toc-item.level-4,
 .toc-item.level-5,
 .toc-item.level-6 {
   font-size: 12px;
-  color: #999;
+  color: var(--faint);
 }
 
 .toc-text {
@@ -330,43 +330,43 @@ defineExpose({ hideToc });
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-  z-index: 1000;
+  box-shadow: var(--shadow-md);
+  z-index: 980;
   transition: all 0.3s ease;
 }
 
 .toc-fab:hover {
   transform: scale(1.08);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+  box-shadow: var(--shadow-md);
 }
 
 /* 暗色模式 */
 [data-theme="dark"] .toc-wrapper {
-  background: var(--glass-bg-strong);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--frost-strong);
+  border-color: var(--line-strong);
 }
 
 [data-theme="dark"] .toc-header {
-  color: #888;
-  border-color: #333;
+  color: var(--faint);
+  border-color: var(--line);
 }
 
 [data-theme="dark"] .toc-item {
-  color: #aaa;
+  color: var(--muted);
 }
 
 [data-theme="dark"] .toc-item:hover {
-  background: #2a2a2a;
-  color: #ddd;
+  background: var(--wash);
+  color: var(--ink);
 }
 
 [data-theme="dark"] .toc-item.active {
-  color: #a78bfa;
-  background: rgba(102, 126, 234, 0.12);
+  color: var(--accent-warm-ink);
+  background: var(--accent-warm-soft);
 }
 
 [data-theme="dark"] .toc-item.active .toc-indicator {
-  background: #a78bfa;
+  background: var(--accent-warm);
 }
 
 /* 过渡动画 */

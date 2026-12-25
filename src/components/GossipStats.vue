@@ -233,7 +233,7 @@ const stats = computed(() => {
 
 <style scoped>
 .gossip-stats {
-  --stat-english: #2d96bd;
+  --stat-english: var(--blue);
   --stat-sport: #16a34a;
   --stat-note: #b6c2cc;
   --cell-empty: rgba(15, 23, 42, 0.07);
@@ -418,7 +418,7 @@ const stats = computed(() => {
 
 :global([data-theme="dark"] .gossip-stats) {
   --cell-empty: rgba(148, 163, 184, 0.16);
-  --stat-english: #38bdf8;
+  --stat-english: var(--blue);
   --stat-sport: #4ade80;
   --stat-note: #64748b;
 }

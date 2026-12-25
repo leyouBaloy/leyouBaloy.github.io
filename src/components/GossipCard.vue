@@ -199,7 +199,8 @@ const fullDateText = computed(() => {
 
 .gossip-date {
   color: #8a96a0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.5;
@@ -304,54 +305,54 @@ p {
 }
 
 .tag-row span {
-  color: #2d96bd;
+  color: var(--accent-warm-ink);
   font-size: 13px;
   line-height: 1.4;
 }
 
 :global([data-theme="dark"] .gossip-card) {
-  background: #111827;
-  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.14), 0 1px 2px rgba(2, 6, 23, 0.4);
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
 
 :global([data-theme="dark"] .gossip-card.english) {
-  --gossip-accent: #38bdf8;
-  --gossip-accent-soft: rgba(56, 189, 248, 0.24);
-  --gossip-accent-glow: rgba(56, 189, 248, 0.14);
+  --gossip-accent: var(--blue);
+  --gossip-accent-soft: var(--blue-soft);
+  --gossip-accent-glow: var(--blue-soft);
 }
 
 :global([data-theme="dark"] .gossip-card.sport) {
-  --gossip-accent: #4ade80;
-  --gossip-accent-soft: rgba(74, 222, 128, 0.22);
-  --gossip-accent-glow: rgba(74, 222, 128, 0.14);
+  --gossip-accent: var(--green);
+  --gossip-accent-soft: var(--green-soft);
+  --gossip-accent-glow: var(--green-soft);
 }
 
 :global([data-theme="dark"] .gossip-card.note) {
-  --gossip-accent: #94a3b8;
-  --gossip-accent-soft: rgba(148, 163, 184, 0.24);
-  --gossip-accent-glow: rgba(148, 163, 184, 0.14);
+  --gossip-accent: var(--muted);
+  --gossip-accent-soft: var(--chip);
+  --gossip-accent-glow: var(--wash);
 }
 
 :global([data-theme="dark"] .gossip-card .gossip-dot) {
-  background: #111827;
+  background: var(--card);
 }
 
 :global([data-theme="dark"] .gossip-card h3) {
-  color: #f8fafc;
+  color: var(--ink);
 }
 
 :global([data-theme="dark"] .gossip-card p) {
-  color: #cbd5e1;
+  color: var(--text);
 }
 
 :global([data-theme="dark"] .gossip-card .video-name),
 :global([data-theme="dark"] .gossip-card .gossip-date),
 :global([data-theme="dark"] .gossip-card .mood) {
-  color: #94a3b8;
+  color: var(--faint);
 }
 
 :global([data-theme="dark"] .gossip-card .tag-row span) {
-  color: #38bdf8;
+  color: var(--accent-warm-ink);
 }
 
 @media screen and (max-width: 500px) {
