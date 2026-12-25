@@ -1,180 +1,227 @@
 <template>
-    <div class="wrapper post-card">
-      <div class="container">
-  
-        <router-link :to="path" class="title">
-          <span>{{ title }}</span>
+  <article class="wrapper post-card">
+    <div class="container">
+      <div class="meta-row">
+        <span class="tag">{{ tag }}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <time class="time">{{ time }}</time>
+      </div>
+
+      <router-link :to="path" class="title">
+        <span>{{ title }}</span>
+      </router-link>
+
+      <!-- 如果有图片，添加 onload 事件 -->
+      <div v-if="img" class="img-container">
+        <n-image
+          lazy
+          object-fit="cover"
+          width="100%"
+          :src="img"
+          @load="handleLoad"
+        />
+      </div>
+
+      <div class="content">
+        {{ content }} …
+        <router-link :to="path" class="more">
+          <span>更多</span>
+          <span class="more-arrow" aria-hidden="true">→</span>
         </router-link>
-  
-        <!-- 如果有图片，添加 onload 事件 -->
-        <div v-if="img" class="img-container">
-          <!-- naive-ui 的 n-image 可以透传原生 load 事件 -->
-          <n-image
-            lazy
-            object-fit="cover"
-            width="100%"
-            :src="img"
-            @load="handleLoad"
-          />
-        </div>
-  
-        <div class="content">
-          {{ content }} ...
-          <router-link :to="path" class="more"><span>更多</span></router-link>
-        </div>
-  
-        <div class="footer">
-          <span class="time">发布时间：{{ time }}</span>
-          <span class="tag">分类：{{ tag }}</span>
-        </div>
-  
       </div>
     </div>
-  </template>
-  
+  </article>
+</template>
 
-  <script setup lang="ts">
-  import { defineEmits } from 'vue';
-  import { NImage } from 'naive-ui';
-  
-  const props = defineProps({
-    title: { type: String, default: '标题' },
-    img: { type: String, default: '' },
-    content: { type: String, default: '内容' },
-    time: { type: String, default: '2023-01-01' },
-    tag: { type: String, default: '书影记录' },
-    path: { type: String, default: '/' }
-  });
-  
-  // 定义自定义事件 imageLoaded
-  const emit = defineEmits(['imageLoaded']);
-  
-  // 图片加载完触发父组件回调
-  function handleLoad() {
-    emit('imageLoaded');
-  }
-  </script>
-  
+<script setup lang="ts">
+import { defineEmits } from 'vue';
+import { NImage } from 'naive-ui';
+
+defineProps({
+  title: { type: String, default: '标题' },
+  img: { type: String, default: '' },
+  content: { type: String, default: '内容' },
+  time: { type: String, default: '2023-01-01' },
+  tag: { type: String, default: '书影记录' },
+  path: { type: String, default: '/' }
+});
+
+const emit = defineEmits(['imageLoaded']);
+
+function handleLoad() {
+  emit('imageLoaded');
+}
+</script>
 
 <style scoped>
 .wrapper {
-    display: block;
-    height: auto;
-    -webkit-column-break-inside: avoid;
-    break-inside: avoid;
-    background: var(--glass-bg);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--glass-shadow), var(--glass-highlight);
-    padding: var(--space-5);
+  position: relative;
+  display: block;
+  height: auto;
+  -webkit-column-break-inside: avoid;
+  break-inside: avoid;
+  padding: 24px 0 30px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  box-shadow: none;
 }
 
+/* 悬停时顶部如墨笔般划开的细暖线 */
+.wrapper::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent-warm);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.wrapper:hover::before {
+  width: 100%;
+}
 
 .container {
-    width: 100%;
-    /* height: 300px; */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
 }
 
-.title {
-    font-family: var(--display);
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.38;
-    letter-spacing: -0.02em;
-    margin-bottom: 14px;
-    text-decoration: none;
-    color: var(--ink);
-    transition: color 0.2s ease;
-
-    &:hover {
-        color: var(--accent-warm);
-        text-decoration: none;
-        cursor: pointer;
-    }
-}
-
-.more {
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--accent-warm-ink);
-    transition: opacity 0.2s ease;
-
-    &:hover {
-        text-decoration: underline;
-        opacity: 0.86;
-        cursor: pointer;
-    }
-}
-
-.content {
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--text);
-    margin-top: 8px;
-    margin-bottom: 14px;
-    line-height: 1.65;
-    text-align: left;
-    text-indent: 0;
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-}
-
-.footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-}
-
-.time {
-    font-family: var(--mono);
-    font-variant-numeric: tabular-nums;
-    font-size: 12.5px;
-    color: var(--faint);
-    margin: 0;
-    line-height: 1.4;
-    text-align: left;
+.meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .tag {
-    display: inline-flex;
-    align-items: center;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--muted);
-    background: var(--chip);
-    padding: 3px 8px;
-    border-radius: var(--radius-xs);
-    margin: 0;
-    line-height: 1.3;
-    text-align: left;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accent-warm-ink);
+  line-height: 1.4;
+}
+
+.meta-sep {
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+  line-height: 1.4;
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: 20.5px;
+  font-weight: 600;
+  line-height: 1.44;
+  letter-spacing: -0.005em;
+  margin-bottom: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.title:hover {
+  color: var(--accent-warm-ink);
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .img-container {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin-bottom: 16px;
-    max-height: 400px;
-    overflow: hidden;
-    border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 14px;
+  max-height: 340px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-soft);
 }
 
 .n-image {
-    max-width: 100%;
-    border-radius: 14px;
-    transition: transform 0.35s ease;
+  display: block;
+  width: 100%;
+}
 
-    &:hover {
-        transform: scale(1.02);
-    }
+.n-image :deep(img) {
+  display: block;
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wrapper:hover .n-image :deep(img) {
+  transform: scale(1.018);
+}
+
+.content {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.8;
+  text-align: left;
+  text-indent: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.more-arrow {
+  display: inline-block;
+  font-size: 0.92em;
+  transition: transform 0.2s ease;
+}
+
+.more:hover {
+  color: var(--accent-warm-ink);
+  border-bottom-color: var(--accent-warm-ink);
+  cursor: pointer;
+}
+
+.more:hover .more-arrow {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper::before,
+  .title,
+  .n-image :deep(img),
+  .more,
+  .more-arrow {
+    transition: none;
+  }
 }
 </style>

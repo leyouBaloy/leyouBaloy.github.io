@@ -283,38 +283,41 @@ main {
 }
 
 .tab-control {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  width: min(320px, 100%);
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .tab-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 0 16px;
+  gap: 6px;
+  padding: 10px 4px;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  transition: color 0.2s ease;
 }
 
 .tab-btn small {
   color: inherit;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   opacity: 0.72;
 }
 
@@ -323,19 +326,20 @@ main {
 }
 
 .tab-btn.active {
-  background: var(--card);
+  background: transparent;
+  box-shadow: none;
   color: var(--ink);
-  font-weight: 600;
-  box-shadow: var(--shadow);
+  font-weight: 700;
 }
 
-.tab-btn.active::before {
+.tab-btn.active::after {
   content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
   background: var(--accent-warm);
-  flex-shrink: 0;
 }
 
 .gossip-list {
@@ -397,18 +401,18 @@ main {
 }
 
 .post-wrapper {
-  padding: 0 var(--space-3);
-  margin-bottom: var(--space-4);
+  padding: 0 20px;
+  margin-bottom: 0;
 }
 
-/* 瀑布流容器：两列 flex，各列自然堆叠，卡片永不重叠 */
+/* 瀑布流容器：两列书页栏间距，无边框细线分隔 */
 .waterfall-container {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: 44px;
   max-width: 900px;
   margin: 0 auto;
-  padding: 0 20px 20px;
+  padding: 0 20px 24px;
 }
 
 .waterfall-col {
@@ -416,7 +420,7 @@ main {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 0;
 }
 
 /* 移动端：不再用瀑布流 */

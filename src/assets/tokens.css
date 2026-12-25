@@ -8,13 +8,14 @@
 
   /* Typography stacks */
   --display: "Manrope Variable", "Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Georgia", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
   --sans: "Inter Variable", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, "PingFang SC", monospace;
 
-  /* Surfaces */
-  --page: #ffffff;
-  --card: #ffffff;
-  --bg-soft: #f5f6f8;
+  /* Surfaces (warm alabaster book paper) */
+  --page: #faf9f5;
+  --card: #fdfcf9;
+  --bg-soft: #f3f1ea;
   --ice: #f3f5f8;
   --ice-2: #e4e8ef;
   --snow: #eff1f5;
@@ -28,19 +29,19 @@
   --navy: #0a1130;
 
   /* Ink & opacity ladder */
-  --ink: #10131c;
-  --text: rgba(16, 19, 28, 0.68);
-  --muted: rgba(16, 19, 28, 0.64);
-  --faint: rgba(16, 19, 28, 0.56);
+  --ink: #141413;
+  --text: rgba(20, 20, 19, 0.72);
+  --muted: rgba(20, 20, 19, 0.58);
+  --faint: rgba(20, 20, 19, 0.48);
 
   /* Lines & subtle fills */
-  --line: rgba(16, 19, 28, 0.086);
-  --line-strong: rgba(16, 19, 28, 0.14);
-  --wash: rgba(16, 19, 28, 0.05);
-  --chip: rgba(16, 19, 28, 0.055);
+  --line: rgba(20, 20, 19, 0.10);
+  --line-strong: rgba(20, 20, 19, 0.18);
+  --wash: rgba(20, 20, 19, 0.045);
+  --chip: rgba(20, 20, 19, 0.055);
 
   /* Brand & semantic accents */
-  --solid: #10131c;
+  --solid: #141413;
   --on-solid: #ffffff;
   --accent-warm: #ea5519;
   --accent-warm-ink: #b4400d;
@@ -108,10 +109,10 @@
   --sky: #1e3f8d;
 
   /* Ink & opacity ladder */
-  --ink: #f4f5f7;
-  --text: rgba(244, 245, 247, 0.70);
-  --muted: rgba(244, 245, 247, 0.64);
-  --faint: rgba(244, 245, 247, 0.54);
+  --ink: #f4f2ec;
+  --text: rgba(244, 242, 236, 0.74);
+  --muted: rgba(244, 242, 236, 0.62);
+  --faint: rgba(244, 242, 236, 0.50);
 
   /* Lines & subtle fills */
   --line: rgba(255, 255, 255, 0.078);

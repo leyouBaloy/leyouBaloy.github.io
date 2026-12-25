@@ -42,11 +42,9 @@ html[data-theme="dark"] main {
 
 /* Crisp surfaces for standard cards & inline containers */
 .glass,
-html .post-card,
 html .related-card,
 html .comment-placeholder,
 html .article-notice,
-html .tab-control,
 html .gossip-month-head,
 html .share-btn,
 html .llm-copy,
@@ -89,7 +87,6 @@ html .n-back-top {
 }
 
 /* Unified radii */
-html .post-card,
 html .toc-wrapper {
   border-radius: var(--radius-lg);
 }
@@ -97,7 +94,6 @@ html .toc-wrapper {
 html .related-card,
 html .comment-placeholder,
 html .article-notice,
-html .tab-control,
 html .gossip-month-head,
 html .llm-menu {
   border-radius: var(--radius-md);
@@ -110,14 +106,12 @@ html .back-button {
 }
 
 /* Hover feedback */
-html .post-card,
 html .related-card,
 html .share-btn,
 html .back-button {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-html .post-card:hover,
 html .related-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
@@ -141,25 +135,15 @@ html .llm-copy button {
 }
 
 /* Text contrast inside cards */
-html .post-card .content,
-html .post-card .time,
-html .post-card .tag,
 html .related-meta {
   color: var(--muted);
 }
 
-html .post-card .title,
 html .related-title {
   color: var(--ink);
 }
 
-html .post-card .title:hover {
-  color: var(--accent-warm);
-}
-
 /* Keep dark-mode parity without hardcoded hex overrides */
-html[data-theme="dark"] .post-card,
-html[data-theme="dark"] .post-card:hover,
 html[data-theme="dark"] .related-card {
   background: var(--card);
 }
@@ -170,7 +154,6 @@ html[data-theme="dark"] .toc-wrapper {
 
 @media (prefers-reduced-transparency: reduce) {
   .glass,
-  html .post-card,
   html .toc-wrapper,
   html .toc-fab,
   html .llm-menu,
@@ -184,7 +167,6 @@ html[data-theme="dark"] .toc-wrapper {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html .post-card,
   html .related-card,
   html .share-btn,
   html .back-button {
