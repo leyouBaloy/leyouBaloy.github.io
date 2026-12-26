@@ -239,17 +239,17 @@
 
 "@fontsource-variable/inter@^5.3.2":
   version "5.3.2"
-  resolved "https://npm.nie.netease.com/@fontsource-variable%2finter/-/inter-5.3.2.tgz#645bd03c4122c3aec900498e842283d3bd9c45de"
+  resolved "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz#645bd03c4122c3aec900498e842283d3bd9c45de"
   integrity sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==
 
 "@fontsource-variable/jetbrains-mono@^5.3.1":
   version "5.3.1"
-  resolved "https://npm.nie.netease.com/@fontsource-variable%2fjetbrains-mono/-/jetbrains-mono-5.3.1.tgz#49d7b50723c084cec04bb67cd212f9e570348952"
+  resolved "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.1.tgz#49d7b50723c084cec04bb67cd212f9e570348952"
   integrity sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==
 
 "@fontsource-variable/manrope@^5.3.2":
   version "5.3.2"
-  resolved "https://npm.nie.netease.com/@fontsource-variable%2fmanrope/-/manrope-5.3.2.tgz#26257f0cc09a30e79213727af915c14711774614"
+  resolved "https://registry.npmjs.org/@fontsource-variable/manrope/-/manrope-5.3.2.tgz#26257f0cc09a30e79213727af915c14711774614"
   integrity sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==
 
 "@jridgewell/gen-mapping@^0.3.5":
