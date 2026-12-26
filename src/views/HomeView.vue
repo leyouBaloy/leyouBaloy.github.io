@@ -402,14 +402,14 @@ main {
 
 .post-wrapper {
   padding: 0 16px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 /* 瀑布流容器：两列独立纸卡，与 PageHead 同处一个物理层级 */
 .waterfall-container {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: 22px;
   max-width: 900px;
   margin: 0 auto;
   padding: 0 20px 24px;
@@ -420,7 +420,7 @@ main {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 /* 移动端：不再用瀑布流 */
