@@ -1,10 +1,12 @@
 <template>
   <article class="wrapper post-card" :class="variantClass" :style="cardStyle">
-    <!-- 主卡纸层：微撕边手工纸轮廓 + 轻盈厚涂底纹 + 柔和北欧粉彩水粉晕染 -->
-    <div class="card-paper" aria-hidden="true">
-      <div class="card-canvas card-layer--day"></div>
-      <div class="card-canvas card-layer--night"></div>
-      <div class="card-wash"></div>
+    <!-- 主卡纸层：独立滤镜容器（与 PageHead / Foot 同层，且避免滤镜影响文字锐度） -->
+    <div class="card-frame" aria-hidden="true">
+      <div class="card-paper">
+        <div class="card-canvas card-layer--day"></div>
+        <div class="card-canvas card-layer--night"></div>
+        <div class="card-wash"></div>
+      </div>
     </div>
 
     <div class="container">
@@ -101,39 +103,28 @@ const cardStyle = computed(() => ({
   padding: 0;
   -webkit-column-break-inside: avoid;
   break-inside: avoid;
-  filter:
-    drop-shadow(0 1px 2px rgba(24, 30, 48, 0.06))
-    drop-shadow(0 10px 24px rgba(38, 52, 86, 0.10));
-  transition: filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.wrapper:hover {
-  filter:
-    drop-shadow(0 4px 10px rgba(24, 30, 48, 0.08))
-    drop-shadow(0 16px 32px rgba(38, 52, 86, 0.15));
-}
-
-:global([data-theme="dark"] .post-card) {
-  filter:
-    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.34))
-    drop-shadow(0 12px 26px rgba(0, 0, 0, 0.56));
-}
-
-:global([data-theme="dark"] .post-card:hover) {
-  filter:
-    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.40))
-    drop-shadow(0 20px 36px rgba(0, 0, 0, 0.72));
+/* 纸张阴影与悬停抬升容器（不包裹文字层，确保 Retina 锐度） */
+.card-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  filter: var(--sheet-shadow);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 /* 主手工撕边厚涂纸张 */
 .card-paper {
   position: absolute;
   inset: 0;
-  z-index: 1;
   clip-path: var(--paper-clip);
   overflow: hidden;
   background-color: #fbfaf6;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+  transition: background-color 0.35s ease;
   pointer-events: none;
 }
 
@@ -227,7 +218,11 @@ const cardStyle = computed(() => ({
 }
 
 /* 悬停时纸张轻盈抬升 */
-.wrapper:hover .card-paper,
+.wrapper:hover .card-frame {
+  transform: translateY(-3px);
+  filter: var(--sheet-shadow-hover);
+}
+
 .wrapper:hover .container {
   transform: translateY(-3px);
 }
@@ -376,6 +371,7 @@ const cardStyle = computed(() => ({
 
 @media (prefers-reduced-motion: reduce) {
   .wrapper,
+  .card-frame,
   .card-paper,
   .card-wash,
   .card-layer--day,
@@ -388,7 +384,7 @@ const cardStyle = computed(() => ({
     transition: none;
   }
 
-  .wrapper:hover .card-paper,
+  .wrapper:hover .card-frame,
   .wrapper:hover .container,
   .wrapper:hover .n-image :deep(img) {
     transform: none;

@@ -1,8 +1,10 @@
 <template>
   <footer class="foot-card surface-night">
-    <div class="foot-art-wrap" aria-hidden="true">
-      <img src="/images/paint/night-sky.webp" alt="" class="foot-art" />
-      <div class="foot-veil"></div>
+    <div class="foot-frame" aria-hidden="true">
+      <div class="foot-art-wrap">
+        <img src="/images/paint/night-sky.webp" alt="" class="foot-art" />
+        <div class="foot-veil"></div>
+      </div>
     </div>
 
     <div class="footer-container">
@@ -45,17 +47,24 @@
   position: relative;
   margin: 36px 20px 24px;
   padding: 26px 20px 22px;
-  border-radius: 14px;
-  background: var(--navy);
-  overflow: hidden;
-  box-shadow:
-    0 1px 2px rgba(20, 20, 19, 0.05),
-    0 12px 28px -14px rgba(32, 28, 22, 0.18);
+  --foot-clip: polygon(0.09% 0.24%, 6% 0.10%, 13% 0.28%, 20% 0.12%, 28% 0.30%, 35% 0.10%, 43% 0.26%, 51% 0.12%, 59% 0.30%, 67% 0.11%, 75% 0.28%, 83% 0.12%, 91% 0.26%, 99.91% 0.20%, 99.97% 16%, 99.90% 34%, 99.96% 52%, 99.89% 70%, 99.95% 86%, 99.90% 99.76%, 92% 99.90%, 84% 99.72%, 76% 99.88%, 68% 99.70%, 60% 99.88%, 52% 99.72%, 44% 99.90%, 36% 99.74%, 28% 99.88%, 20% 99.70%, 12% 99.88%, 0.10% 99.78%, 0.03% 84%, 0.09% 66%, 0.04% 48%, 0.11% 30%, 0.04% 14%);
+  background: transparent;
+  overflow: visible;
+}
+
+.foot-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: var(--sheet-shadow);
+  pointer-events: none;
 }
 
 .foot-art-wrap {
   position: absolute;
   inset: 0;
+  background: var(--navy);
+  clip-path: var(--foot-clip);
   pointer-events: none;
   overflow: hidden;
 }
@@ -172,9 +181,8 @@
 
 @media (max-width: 520px) {
   .foot-card {
-    margin: 28px 12px 20px;
+    margin: 28px 16px 20px;
     padding: 22px 14px 18px;
-    border-radius: 20px;
   }
 }
 </style>
